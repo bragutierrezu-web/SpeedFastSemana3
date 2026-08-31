@@ -26,4 +26,19 @@ public class PedidoEncomienda extends Pedido {
     public int calcularTiempoEntrega() {
 return 20 + (int)(1.5* getDistanciaKm());
     }
+
+    @Override
+    public void cancelar() {
+        System.out.println("Encomienda #" + getIdPedido() + " cancelada correctamente.");
+    }
+
+    @Override
+    public void despachar() {
+        System.out.println("Despachando Encomienda #" + getIdPedido() + " en camión de reparto.");
+    }
+
+    @Override
+    public void verHistorial() {
+        System.out.println("Historial Encomienda [" + getIdPedido() + "]: Cargado correctamente.");
+    }
 }

@@ -25,4 +25,19 @@ public class PedidoComida extends Pedido {
 
 return 15 + (2* getDistanciaKm());
     }
+
+    @Override
+    public void cancelar() {
+        System.out.println("Pedido de Comida #" + getIdPedido() + " cancelado correctamente.");
+    }
+
+    @Override
+    public void despachar() {
+        System.out.println("Despachando Comida #" + getIdPedido() + " en ruta con repartidor.");
+    }
+
+    @Override
+    public void verHistorial() {
+        System.out.println(" Historial Comida [" + getIdPedido() + "]: Cargado correctamente.");
+    }
 }

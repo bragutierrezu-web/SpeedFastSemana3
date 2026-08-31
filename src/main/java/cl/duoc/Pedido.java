@@ -1,6 +1,10 @@
 package cl.duoc;
 
-public abstract class Pedido {
+import cl.duoc.interfaces.Cancelable;
+import cl.duoc.interfaces.Despachable;
+import cl.duoc.interfaces.Rastreable;
+
+public abstract class Pedido implements Despachable, Cancelable, Rastreable {
 
     private int idPedido;
     private String direccionEntrega;
@@ -38,8 +42,10 @@ public abstract class Pedido {
 
 
     }
-
-        public abstract void asignarRepartidor();
+    public abstract void despachar();
+    public abstract void cancelar();
+    public abstract void verHistorial();
+    public abstract void asignarRepartidor();
         public abstract int calcularTiempoEntrega();
         public void mostrarResumen(){
             System.out.println("DETALLE DEL PEDIDO!!");
