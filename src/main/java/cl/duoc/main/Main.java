@@ -1,6 +1,11 @@
 package cl.duoc.main;
 
 import cl.duoc.*;
+import java.util.Arrays;
+import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import cl.duoc.Repartidor;
 
 public class Main {
     public static void main(String[] args) {
@@ -34,8 +39,38 @@ public class Main {
         }
 
         gestor.mostrarHistorial();
+
+
+        List<Pedido> pedidosCarlos = Arrays.asList(
+                new PedidoEncomienda(154514, "La Jardinera 14567", 5),
+                new PedidoEncomienda(145684, "Rourke 27584", 10)
+        );
+
+        List<Pedido> pedidosDiego = Arrays.asList(
+                new PedidoExpress(758144, "Guayacan 11894", 8),
+                new PedidoExpress(785214, "Los Olmos 456", 3)
+        );
+
+        List<Pedido> pedidosMartin = Arrays.asList(
+                new PedidoComida(456789, "Las Rosas 123", 4),
+                new PedidoComida(456790, "Los Aromos 789", 6)
+        );
+
+        Repartidor r1 = new Repartidor("Carlos", pedidosCarlos);
+        Repartidor r2 = new Repartidor("Diego", pedidosDiego);
+        Repartidor r3 = new Repartidor("Martin", pedidosMartin);
+
+        ExecutorService executor = Executors.newFixedThreadPool(3);
+
+        executor.execute(r1);
+        executor.execute(r2);
+        executor.execute(r3);
+
+        executor.shutdown();
     }
-        }
+}
+
+
 
 
 

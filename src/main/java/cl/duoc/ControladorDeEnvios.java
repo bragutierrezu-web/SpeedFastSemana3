@@ -11,7 +11,7 @@ public class ControladorDeEnvios {
 
     public void procesarDespacho(Pedido miPedido) {
         miPedido.despachar();
-        historialEntregas.add(miPedido); // Se guarda automáticamente en el historial
+        historialEntregas.add(miPedido);
     }
 
     public void procesarCancelacion(Pedido miPedido) {
